@@ -19,8 +19,11 @@
   let stage: ExhibitStage;
   let fallback = $state(false);
   let index = $state(0);
-  let previous = $state<number | null>(null);
-  let forward = $state(true), turn = $state(0);
+  const scanMs = 787.5;
+  const settledScan = 1.86;
+  let sequence = 0;
+  let layers = $state([{ id: 0, index: 0, start: -Infinity, scan: settledScan }]);
+  const scanning = $derived(layers.length > 1 || layers[0].scan < settledScan);
   let wheelDistance = 0, lastWheel = -Infinity, lastTurn = -Infinity;
   let paused = $state(reduced), silent = $state(false), fullScreen = $state(false);
   function cue(name: Cue) {
@@ -54,13 +57,14 @@
   function select(i: number, automatic = false) {
     const next = (i + studies.length) % studies.length;
     if (next === index) { if (!automatic) cue("touch"); return; }
-    // Use the unwrapped target so the last-to-first turn keeps its direction.
-    forward = i > index;
-    previous = reduced ? null : index;
-    turn = 0;
     index = next;
     elapsed = 0;
     switchAt = performance.now();
+    const layer = { id: ++sequence, index, start: switchAt, scan: reduced ? settledScan : 0 };
+    // Multiple activations before the next paint have no visible area yet.
+    if (reduced) layers = [layer];
+    else if (layers[layers.length - 1].scan === 0) layers[layers.length - 1] = layer;
+    else layers.push(layer);
     stage.pulse(.25 + index * .13);
     if (!automatic) cue("turn");
   }
@@ -74,7 +78,7 @@
     // Combine fine trackpad deltas, discarding momentum while the page moves.
     if (now - lastWheel > 160 || wheelDistance * delta < 0) wheelDistance = 0;
     lastWheel = now;
-    if (previous !== null || now - lastTurn < 240) return;
+    if (now - lastTurn < 240) return;
     wheelDistance += delta;
     if (Math.abs(wheelDistance) < 28) return;
     lastTurn = now;
@@ -86,7 +90,7 @@
     cue("touch");
   }
   function show(plate: boolean) {
-    if (panorama || viewer || previous !== null) return;
+    if (panorama || viewer || scanning) return;
     const origin = layout.querySelector<HTMLElement>(".board figure");
     if (!origin) return;
     changeHelix(true);
@@ -209,9 +213,12 @@
     const tick = (t: number) => {
       const delta = Math.max(0, t - last);
       last = t;
-      if (previous !== null) {
-        turn = smooth(0, 780, t - switchAt);
-        if (turn === 1) previous = null;
+      if (scanning) {
+        for (const layer of layers) {
+          layer.scan = Math.min(settledScan, Math.max(layer.scan, (t - layer.start) / scanMs));
+        }
+        // Drop a layer only once the next sweep covers its entire panel.
+        while (layers.length > 1 && layers[1].scan >= 1) layers.shift();
       }
       const target = panorama ? 1 : 0;
       const blend = 1 - Math.exp(-delta / 160);
@@ -274,9 +281,9 @@
       </div>
     </header>
     <div class="exhibition" inert={panorama}>
-      <ResearchPanel {cue} {study} bind:film view={viewer?.view} number={number(index)} {forward}
-        previous={previous === null ? null : { study: studies[previous], number: number(previous) }}
-        {turn} onopen={show}/>
+      <ResearchPanel {cue} {study} bind:film view={viewer?.view} number={number(index)}
+        spreads={layers.map(l => ({ id: l.id, study: studies[l.index], number: number(l.index), scan: l.scan }))}
+        {scanning} onopen={show}/>
     </div>
     <nav aria-label="选择研究成果" inert={panorama}>
       {#each studies as topic, i}
