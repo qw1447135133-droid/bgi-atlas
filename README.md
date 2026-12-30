@@ -2,7 +2,38 @@
 
 [进入在线展屏](https://qw1447135133-droid.github.io/bgi-atlas/) · [单文件离线版](https://qw1447135133-droid.github.io/bgi-atlas/BGI-Atlas.html) · [图谱和论文出处](docs/atlas-sources.md)
 
+<p align="center">
+  <a href="https://qw1447135133-droid.github.io/bgi-atlas/">
+    <img src="docs/media/atlas-tour.gif" width="100%" alt="交互演示：从透光切换到原色，放大小鼠胚胎图谱，翻页查看斑马鱼胚胎，旋转 DNA 双螺旋">
+  </a>
+</p>
+
 这组互动展屏展示华大与合作团队的六项时空组学研究，涵盖小鼠与斑马鱼胚胎发育、果蝇三维发育、拟南芥叶片、猕猴大脑皮层和蝾螈端脑再生。背景中的 DNA 双螺旋沿 ∞ 形路径延伸，打开图谱时分开，关闭时重新接合。
+
+## 展屏截图
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/media/mouse-overview.jpg"><img src="docs/media/mouse-overview.jpg" alt="小鼠胚胎从第 9.5 天到第 16.5 天的八幅矢状切片与研究解读"></a>
+      <br>小鼠胚胎发育 · 透光模式
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/media/zebrafish-detail.jpg"><img src="docs/media/zebrafish-detail.jpg" alt="原色模式下放大的斑马鱼胚胎图谱，展示受精后六个关键时点"></a>
+      <br>斑马鱼胚胎 · 原色特写
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="docs/media/leaf-section.jpg"><img src="docs/media/leaf-section.jpg" alt="拟南芥叶片横切面及叶脉和叶肉细胞的分布"></a>
+      <br>拟南芥叶片 · 细胞分布
+    </td>
+    <td align="center">
+      <a href="docs/media/dna-panorama.jpg"><img src="docs/media/dna-panorama.jpg" alt="沿无穷符号路径缠绕的立体 DNA 双螺旋"></a>
+      <br>DNA 双螺旋 · 3D 全景
+    </td>
+  </tr>
+</table>
 
 ## 参观指南
 
