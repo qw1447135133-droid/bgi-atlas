@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://qw1447135133-droid.github.io/bgi-atlas/">
-    <img src="docs/media/atlas-tour.gif" width="100%" alt="交互演示：从透光切换到原色，放大小鼠胚胎图谱，翻页查看斑马鱼胚胎，旋转 DNA 双螺旋">
+    <img src="docs/media/atlas-tour.gif?v=bbab800" width="100%" alt="交互演示：双激光扫描后图谱像素重聚、文字逐字解码，连续点选触发重叠扫描，最后旋转 DNA 双螺旋">
   </a>
 </p>
 
